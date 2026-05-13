@@ -6,6 +6,7 @@ import cors from 'cors';
 //Importar controllers
 import ProyectoController from "./controllers/ProyectoController";
 import ClienteController from "./controllers/ClienteController";
+import CuponController from "./controllers/CuponController";
  //Integrar el proyecto 
 
  const server:Server = new Server({
@@ -18,7 +19,8 @@ import ClienteController from "./controllers/ClienteController";
     ],
     controllers:[
         ProyectoController.instance,
-        ClienteController.instance
+        ClienteController.instance,
+        CuponController.instance
     ]
  });
  server.init();

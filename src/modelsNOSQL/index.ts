@@ -7,8 +7,13 @@ class MongoConnection{
 
     constructor(){
         //mongodb://username:password@host:port/database?authSource=admin"
-        this.mongoUri=
-        `mongodb://${DB_NOSQL_USER}:${DB_NOSQL_PASS}@${DB_NOSQL_HOST}:27017/${DB_NOSQL_NAME}?authSource=admin`
+        if(DB_NOSQL_USER && DB_NOSQL_PASS){
+            this.mongoUri=
+            `mongodb://${DB_NOSQL_USER}:${DB_NOSQL_PASS}@${DB_NOSQL_HOST}:27017/${DB_NOSQL_NAME}?authSource=admin`
+        }else{
+            this.mongoUri=
+            `mongodb://${DB_NOSQL_HOST}:27017/${DB_NOSQL_NAME}`
+        }
         console.log(this.mongoUri);
     }
     public async connect():Promise<void>{
